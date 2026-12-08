@@ -1,42 +1,23 @@
 #include <iostream>
-#include <string>
-#include <cctype>
 
-bool isPalindrome(const std::string& str, int left, int right) {
-    if (left >= right) {
-        return true;
+void convert( int time, int* minutes, int* seconds) {
+    if (minutes !=0) {
+        *minutes = time / 60;
     }
-    if (str[left] == ' ') {
-        return isPalindrome(str, left + 1, right);
+    if (seconds !=0) {
+        *seconds = time % 60;
     }
-    if (str[right] == ' ') {
-        return isPalindrome(str, left, right - 1);
-    }
-    char leftChar = static_cast<char>(std::tolower(static_cast<unsigned char>(str[left])));
-    char rightChar = static_cast<char>(std::tolower(static_cast<unsigned char>(str[right])));
-
-    if (leftChar != rightChar) {
-        return false;
-    }
-    return isPalindrome(str, left + 1, right - 1);
 }
 
-int main() {
-    std::string str;
-    std::cout << "Введите строку (на латинице): ";
-    std::getline(std::cin, str);
+int main () {
+    int time;
+    std::cout<<"vvedite znachenie vremeni: ";
+    std::cin>>time;
 
-    int length = static_cast<int>(str.length());
+    int mins = 0;
+    int secs = 0;
 
-    if (isPalindrome(str, 0, length - 1)) {
-        std::cout << "Результат: YES (это палиндром)" << std::endl;
-    } else {
-        std::cout << "Результат: NO (это не палиндром)" << std::endl;
-    }
-
-    std::cout << "Длина введённой строки: " << length << std::endl;
-
+    convert (time, &mins, &secs);
+    std::cout<<time<<" sec "<<mins<<"  min. and  "<<secs<<"  secs."<<std::endl;
     return 0;
 }
-
-

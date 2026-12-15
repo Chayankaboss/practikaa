@@ -1,65 +1,37 @@
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
+#include <vector>
+#include <io.h>
+#include <fcntl.h>
 
-using namespace std;
+int main() {
+    _setmode(_fileno(stdout), _O_U16TEXT);
 
-void bubbleSort(int* arr, int size) {
-    for (int i = 0; i < size - 1; ++i) {
-        for (int j = 0; j < size - i - 1; ++j) {
-            if (arr[j] > arr[j + 1]) {
-                int temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
+    std::vector<int> numbers = {3, 7, 7, 12, 19, 25, 25, 40, 58, 91};
+
+    std::wcout << L"Исходный вектор: ";
+    for (auto it = numbers.cbegin(); it != numbers.cend(); ++it) {
+        std::wcout << *it << L" ";
+    }
+    std::wcout << L"\n";
+    bool isNonDecreasing = true;
+
+    if (numbers.size() > 1) {
+        for (auto it = numbers.cbegin(); it < numbers.cend() - 1; ++it) {
+            if (*(it + 1) < *it) {
+                isNonDecreasing = false;
+                break;
             }
         }
     }
+    if (isNonDecreasing) {
+        std::wcout << L"Результат: вектор упорядочен по неубыванию.\n";
+    } else {
+        std::wcout << L"Результат: вектор НЕ упорядочен по неубыванию.\n";
+    }
+
+    return 0;
 }
 
-int main() {
 
-    int manualSize;
-    cout << "=== PART 1: MANUAL INPUT ===" << endl;
-    cout << "Enter the size of your array: ";
-    cin >> manualSize;
- int* userArr = new int[manualSize];
 
-    cout << "Enter the array elements separated by spaces: ";
-    for (int i = 0; i < manualSize; ++i) {
-        cin >> userArr[i];
-    }
-     bubbleSort(userArr, manualSize);
 
-    cout << "Manually sorted array: ";
-    for (int i = 0; i < manualSize; ++i) {
-        cout << userArr[i] << " ";
-    }
-}
-
-//    cout << "\n\n";
-//
-//     delete[] userArr;
-//   cout << "=== PART 2: RANDOM GENERATION ===" << endl;
-//    srand(time(0));
-//
-//    const int SIZE = 10000;
-//    cout << "Creating and sorting a dynamic array of " << SIZE << " elements..." << endl;
-//     int* originalArr = new int[SIZE];
-//    int* testArr = new int[SIZE];
-//    for (int i = 0; i < SIZE; ++i) {
-//        originalArr[i] = rand() % 10000;
-//        testArr[i] = originalArr[i];
-//    }
-//      bubbleSort(testArr, SIZE);
-//
-//    cout << "Done! First 10 elements of the sorted large array: " << endl;
-//    for (int i = 0; i < 10; ++i) {
-//        cout << testArr[i] << " ";
-//    }
-//    cout << "..." << endl;
-//
-//      delete[] originalArr;
-//    delete[] testArr;
-//
-//    return 0;
-//}

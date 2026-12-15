@@ -1,37 +1,16 @@
 #include <iostream>
-#include <vector>
-#include <io.h>
-#include <fcntl.h>
 
-int main() {
-    _setmode(_fileno(stdout), _O_U16TEXT);
+using namespace std;
 
-    std::vector<int> numbers = {3, 7, 7, 12, 19, 25, 25, 40, 58, 91};
+int main(){
+const int SIZE = 5;
+int numbers [SIZE]={10,20,30,40,50};
+int sum = 0;
 
-    std::wcout << L"Исходный вектор: ";
-    for (auto it = numbers.cbegin(); it != numbers.cend(); ++it) {
-        std::wcout << *it << L" ";
-    }
-    std::wcout << L"\n";
-    bool isNonDecreasing = true;
-
-    if (numbers.size() > 1) {
-        for (auto it = numbers.cbegin(); it < numbers.cend() - 1; ++it) {
-            if (*(it + 1) < *it) {
-                isNonDecreasing = false;
-                break;
-            }
-        }
-    }
-    if (isNonDecreasing) {
-        std::wcout << L"Результат: вектор упорядочен по неубыванию.\n";
-    } else {
-        std::wcout << L"Результат: вектор НЕ упорядочен по неубыванию.\n";
-    }
-
-    return 0;
+for (int i = 0; i<=SIZE; i++){
+    sum += numbers[i];
 }
-
-
-
-
+double average = static_cast<double>(sum)/SIZE;
+cout << "Average: " << average << endl;
+return 0;
+}

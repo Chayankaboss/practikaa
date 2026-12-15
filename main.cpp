@@ -1,61 +1,77 @@
 #include <iostream>
 #include <string>
-#include <vector>
 
-using namespace std;
-
-// Объявление структуры
-struct Student {
-    string name;
-    int age;
-    int group; // Группа
-    double grade;
-};
+int countCharacters(const std::string& str, char ch) {
+    int count = 0;
+    for (char currentCh : str) {
+        if (currentCh == ch) {
+            count++;
+        }
+    }
+    return count;
+}
 
 int main() {
-    setlocale(LC_ALL, "eng");
+    std::string fullName;
+    std::cout << "Enter full name (e.g., Smith John Doe): ";
+    std::getline(std::cin, fullName);
 
-    vector<Student> students;
-        const int TOTAL_STUDENTS = 5;
-        for (int i = 0; i < TOTAL_STUDENTS; i++) {
-        Student temp;
 
-        cout << "--- Vvod dannyh dlya studenta #" << i + 1 << " ---" << endl;
+    std::cout << "String length: " << fullName.length() << std::endl;
 
-        cout << "Enter name (e.g. Ivanov Ivan): ";
-        // Очищаем буфер перед getline, чтобы ввод не проскакивал
-        if (i > 0) cin.ignore();
-        else cin.ignore(0); // Для первого элемента очистка не требуется, если cin еще не использовался
 
-        // Если при первом вводе getline проскакивает, используйте cin.ignore() без условий
-        getline(cin, temp.name);
+    size_t firstSpace = fullName.find(' ');
 
-        cout << "Enter age: ";
-        cin >> temp.age;
+    if (firstSpace == std::string::npos) {
+        std::cout << "Error: the string must contain at least one space to separate Last Name and First Name." << std::endl;
+        return 1;
+    }
+    std::cout << "Position of the first space: " << firstSpace << std::endl;
 
-        cout << "Enter group: ";
-        cin >> temp.group;
 
-        cout << "Enter average grade: ";
-        cin >> temp.grade;
+    std::string lastName = fullName.substr(0, firstSpace);
+    std::cout << "Last Name: " << lastName << std::endl;
 
-        cout << endl;
 
-        // Добавляем заполненного студента в вектор
-        students.push_back(temp);
+    size_t secondSpace = fullName.find(' ', firstSpace + 1);
+    std::string firstName;
+
+    if (secondSpace == std::string::npos) {
+
+        firstName = fullName.substr(firstSpace + 1);
+    } else {
+
+        firstName = fullName.substr(firstSpace + 1, secondSpace - (firstSpace + 1));
+    }
+    std::cout << "First Name: " << firstName << std::endl;
+
+
+    std::string initName = firstName.substr(0, 1);
+    std::string initMiddle = "";
+
+
+    if (secondSpace != std::string::npos && secondSpace + 1 < fullName.length()) {
+        initMiddle = fullName.substr(secondSpace + 1, 1);
     }
 
-   Student best_student = students[0];
-   for (size_t i = 1; i < students.size(); i++) {
-        if (students[i].grade > best_student.grade) {
-            best_student = students[i]; // Запоминаем нового лучшего студента
-        }
-        }
-         cout << "=== Student s maximalnym srednim ballom ===" << endl;
-    cout << "Name: " << best_student.name << endl;
-    cout << "Age: " << best_student.age << endl;
-    cout << "Group: " << best_student.group << endl;
-    cout << "Max Grade: " << best_student.grade << endl;
+
+    std::string formattedName = lastName + "_" + initName + "." + (initMiddle.empty() ? "" : initMiddle + ".");
+    std::cout << "Formatted result: " << formattedName << std::endl;
+
+    std::cout << "-------------------------------------------" << std::endl;
+
+
+    if (std::cin.peek() == '\n') {
+        std::cin.ignore();
+    }
+
+    char targetChar;
+    std::cout << "Enter a character to count its occurrences in the full name: ";
+    std::cin >> targetChar;
+
+
+    int occurrences = countCharacters(fullName, targetChar);
+    std::cout << "The character '" << targetChar << "' appears " << occurrences << " time(s) in the name." << std::endl;
 
     return 0;
 }
